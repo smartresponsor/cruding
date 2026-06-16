@@ -10,11 +10,11 @@ namespace App\Cruding\Service\Crud;
 final readonly class CrudReservedRouteTokenPolicy
 {
     /**
-     * @param list<string> $surfaceTokens
+     * @param list<string> $routeTokens
      * @param list<string> $operationTokens
      */
     public function __construct(
-        private array $surfaceTokens,
+        private array $routeTokens,
         private array $operationTokens,
     ) {
     }
@@ -26,7 +26,7 @@ final readonly class CrudReservedRouteTokenPolicy
             return null;
         }
 
-        if ($this->contains($this->surfaceTokens, $normalized)) {
+        if ($this->contains($this->routeTokens, $normalized)) {
             return 'reserved_surface_token_not_routed';
         }
 
@@ -40,9 +40,9 @@ final readonly class CrudReservedRouteTokenPolicy
     /**
      * @return list<string>
      */
-    public function surfaceTokens(): array
+    public function routeTokens(): array
     {
-        return $this->normalizeList($this->surfaceTokens);
+        return $this->normalizeList($this->routeTokens);
     }
 
     /**

@@ -7,7 +7,7 @@ namespace App\Cruding\Service\Crud\Entrypoint;
 use App\Cruding\Dto\Crud\CrudContext;
 use App\Cruding\Dto\Crud\Entrypoint\CrudEntrypointContext;
 use App\Cruding\Dto\Crud\Entrypoint\CrudEntrypointResolution;
-use App\Cruding\Service\Surface\CrudSurfaceServiceLocator;
+use App\Cruding\Service\CrudServiceLocator;
 use App\Cruding\ServiceInterface\Crud\Entrypoint\CrudEntrypointServiceInterface;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -16,7 +16,7 @@ final readonly class CrudEntrypointResolver
     public function __construct(
         private CrudEntrypointExplicitServiceResolver $explicitServiceResolver,
         private CrudEntrypointClassNameResolver $classNameResolver,
-        private CrudSurfaceServiceLocator $serviceLocator,
+        private CrudServiceLocator $serviceLocator,
         private NullCrudEntrypointService $nullService,
     ) {
     }

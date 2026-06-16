@@ -22,11 +22,11 @@ final readonly class CrudAccessContextBuilder implements CrudAccessContextBuilde
     {
         $capabilities = $this->capabilityResolver->resolve($context, $object);
         $ownership = $this->ownershipResolver->resolve($object);
-        $isAdminSurface = $context->isAdminSurface();
+        $isAdmin = $context->isAdmin();
 
-        $canView = $isAdminSurface ? $ownership->isAdmin : true;
-        $canEdit = $isAdminSurface ? $ownership->isAdmin : ($ownership->isAdmin || $ownership->canMutate());
-        $canDelete = $isAdminSurface ? $ownership->isAdmin : ($ownership->isAdmin || $ownership->canMutate());
+        $canView = $isAdmin ? $ownership->isAdmin : true;
+        $canEdit = $isAdmin ? $ownership->isAdmin : ($ownership->isAdmin || $ownership->canMutate());
+        $canDelete = $isAdmin ? $ownership->isAdmin : ($ownership->isAdmin || $ownership->canMutate());
 
         return new CrudAccessContext(
             $context,

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Cruding\Tests\Unit\Crud\Operation;
 
 use App\Cruding\Dto\Crud\Entrypoint\CrudEntrypointContext;
+use App\Cruding\Service\Crud\CrudContractFactory;
 use App\Cruding\Service\Crud\CrudNotFoundResponseFactory;
 use App\Cruding\Service\Crud\Entrypoint\CrudEntrypointClassNameResolver;
 use App\Cruding\Service\Crud\Entrypoint\CrudEntrypointExplicitServiceResolver;
@@ -13,11 +14,10 @@ use App\Cruding\Service\Crud\Entrypoint\CrudEntrypointOperationRunner;
 use App\Cruding\Service\Crud\Entrypoint\CrudEntrypointResolver;
 use App\Cruding\Service\Crud\Entrypoint\NullCrudEntrypointService;
 use App\Cruding\Service\Crud\Operation\CrudIndexOperation;
-use App\Cruding\Service\Crud\Surface\CrudSurfaceContractFactory;
-use App\Cruding\Service\Surface\CrudSurfaceServiceLocator;
+use App\Cruding\Service\CrudServiceLocator;
 use App\Cruding\ServiceInterface\Crud\CrudContextResolverInterface;
+use App\Cruding\ServiceInterface\Crud\CrudInterfacingProviderBuilderInterface;
 use App\Cruding\ServiceInterface\Crud\CrudPageDefinitionProviderInterface;
-use App\Cruding\ServiceInterface\Crud\Surface\CrudInterfacingProviderSurfaceBuilderInterface;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -29,7 +29,7 @@ final class CrudIndexOperationTest extends TestCase
     {
         $request = Request::create('/vendor/attachment/document/index');
         $request->attributes->set('_crud_service', 'App\\Vendoring\\Service\\Http\\Vendor\\Attachment\\Document\\VendorAttachmentDocumentIndexService');
-        $request->attributes->set('_crud_surface', 'public');
+        $request->attributes->set('_crud_scope', 'public');
         $request->attributes->set('_crud_operation', 'index');
         $request->attributes->set('resourcePath', 'vendor/attachment/document');
 
@@ -44,7 +44,7 @@ final class CrudIndexOperationTest extends TestCase
             }
         };
 
-        $serviceLocator = new CrudSurfaceServiceLocator(new class($routeService) implements ContainerInterface {
+        $serviceLocator = new CrudServiceLocator(new class($routeService) implements ContainerInterface {
             public function __construct(private object $service)
             {
             }
@@ -74,13 +74,13 @@ final class CrudIndexOperationTest extends TestCase
             new CrudEntrypointInvoker(),
         );
 
-        $surfaceBuilder = $this->createStub(CrudInterfacingProviderSurfaceBuilderInterface::class);
+        $surfaceBuilder = $this->createStub(CrudInterfacingProviderBuilderInterface::class);
         $surfaceBuilder->method('build')->willReturn([]);
 
         $operation = new CrudIndexOperation(
             $contextResolver,
             $this->createStub(CrudPageDefinitionProviderInterface::class),
-            new CrudSurfaceContractFactory($surfaceBuilder),
+            new CrudContractFactory($surfaceBuilder),
             new CrudNotFoundResponseFactory(),
             $entrypointRunner,
         );

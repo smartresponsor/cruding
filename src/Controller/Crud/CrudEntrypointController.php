@@ -8,7 +8,7 @@ use App\Cruding\Dto\Crud\CrudContext;
 use App\Cruding\Service\Crud\CrudNotFoundResponseFactory;
 use App\Cruding\Service\Crud\Entrypoint\CrudEntrypointOperationRunner;
 use App\Cruding\ServiceInterface\Crud\CrudContextResolverInterface;
-use App\Cruding\Value\Surface\CrudSurfaceContract;
+use App\Cruding\Value\CrudContract;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -22,7 +22,7 @@ final class CrudEntrypointController extends AbstractController
     ) {
     }
 
-    public function __invoke(Request $request): Response|CrudSurfaceContract
+    public function __invoke(Request $request): Response|CrudContract
     {
         $operation = $this->operation($request);
         if ('' === $operation) {
@@ -30,7 +30,7 @@ final class CrudEntrypointController extends AbstractController
         }
 
         $request->attributes->set('_crud_operation', $operation);
-        $request->attributes->set('_crud_surface', (string) $request->attributes->get('_crud_surface', 'public'));
+        $request->attributes->set('_crud_scope', (string) $request->attributes->get('_crud_scope', 'public'));
 
         $context = $this->contextResolver->tryResolve($request) ?? $this->syntheticContext($request, $operation);
         $result = $this->entrypointRunner->run($request, $context);
@@ -62,7 +62,7 @@ final class CrudEntrypointController extends AbstractController
         $identifierValue = $request->attributes->get($identifierField);
 
         return new CrudContext(
-            surface: (string) $request->attributes->get('_crud_surface', 'public'),
+            surface: (string) $request->attributes->get('_crud_scope', 'public'),
             operation: $operation,
             resourcePath: trim((string) $request->attributes->get('resourcePath', ''), '/'),
             entityClass: '',

@@ -12,7 +12,7 @@ final readonly class CrudRuntimeRouteGuardPolicy
     /**
      * @param list<string> $scopeTokens
      * @param list<string> $entityTokens
-     * @param list<string> $surfaceTokens
+     * @param list<string> $routeTokens
      * @param list<string> $reservedRootTokens
      * @param list<string> $operationTokens
      * @param list<string> $resourcePathReservedTokens
@@ -22,7 +22,7 @@ final readonly class CrudRuntimeRouteGuardPolicy
     public function __construct(
         public array $scopeTokens,
         public array $entityTokens,
-        public array $surfaceTokens,
+        public array $routeTokens,
         public array $reservedRootTokens,
         public array $operationTokens,
         public array $resourcePathReservedTokens,
@@ -30,7 +30,7 @@ final readonly class CrudRuntimeRouteGuardPolicy
         public array $conflictingEntityTokens,
         public string $resourceRequirement,
         public string $resourcePathRequirement,
-        public string $surfaceTokenRequirement,
+        public string $routeTokenRequirement,
         public string $identitySlugRequirement,
     ) {
     }

@@ -48,7 +48,7 @@ final readonly class CrudTokenizedRouteIntentResolver
         return $this->resolveTokens(
             tokens: $scoped['tokens'],
             routeFamily: self::ROUTE_FAMILY_WEB,
-            defaultSurface: 'public',
+            default: 'public',
             actorScope: $scoped['actorScope'],
         );
     }
@@ -106,7 +106,7 @@ final readonly class CrudTokenizedRouteIntentResolver
         return $this->resolveTokens(
             tokens: $tokens,
             routeFamily: self::ROUTE_FAMILY_API,
-            defaultSurface: 'public',
+            default: 'public',
             actorScope: $actorScope,
         );
     }
@@ -114,7 +114,7 @@ final readonly class CrudTokenizedRouteIntentResolver
     /**
      * @param list<string> $tokens
      */
-    private function resolveTokens(array $tokens, string $routeFamily, string $defaultSurface, ?string $actorScope = null): CrudTokenizedRouteIntent
+    private function resolveTokens(array $tokens, string $routeFamily, string $default, ?string $actorScope = null): CrudTokenizedRouteIntent
     {
         $operationTokens = array_flip($this->reservedRouteTokenPolicy->operationTokens());
         $count = count($tokens);
@@ -124,7 +124,7 @@ final readonly class CrudTokenizedRouteIntentResolver
                 routeFamily: $routeFamily,
                 resourcePath: implode('/', $tokens),
                 operation: 'index',
-                surface: $defaultSurface,
+                surface: $default,
                 identifierField: null,
                 identifierValue: null,
                 tokens: $tokens,
@@ -143,7 +143,7 @@ final readonly class CrudTokenizedRouteIntentResolver
                 routeFamily: $routeFamily,
                 resourcePath: implode('/', $resourceTokens),
                 operation: $operation,
-                surface: $this->surfaceFor($operation, null, $defaultSurface),
+                surface: $this->surfaceFor($operation, null, $default),
                 identifierField: null,
                 identifierValue: null,
                 tokens: $tokens,
@@ -159,7 +159,7 @@ final readonly class CrudTokenizedRouteIntentResolver
                 routeFamily: $routeFamily,
                 resourcePath: implode('/', $resourceTokens),
                 operation: $operation,
-                surface: $this->surfaceFor($operation, $last, $defaultSurface),
+                surface: $this->surfaceFor($operation, $last, $default),
                 identifierField: $this->identifierField($last),
                 identifierValue: $last,
                 tokens: $tokens,
@@ -174,7 +174,7 @@ final readonly class CrudTokenizedRouteIntentResolver
             routeFamily: $routeFamily,
             resourcePath: implode('/', $resourceTokens),
             operation: 'show',
-            surface: $defaultSurface,
+            surface: $default,
             identifierField: $this->identifierField($identity),
             identifierValue: $identity,
             tokens: $tokens,
@@ -221,12 +221,12 @@ final readonly class CrudTokenizedRouteIntentResolver
         return preg_match('/^\d+$/', $identity) ? 'id' : 'slug';
     }
 
-    private function surfaceFor(string $operation, ?string $identity, string $defaultSurface): string
+    private function surfaceFor(string $operation, ?string $identity, string $default): string
     {
         if (null !== $identity && !preg_match('/^\d+$/', $identity)) {
             return 'public';
         }
 
-        return self::SURFACE_BY_OPERATION[$operation] ?? $defaultSurface;
+        return self::SURFACE_BY_OPERATION[$operation] ?? $default;
     }
 }

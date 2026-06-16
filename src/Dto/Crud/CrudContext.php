@@ -17,7 +17,7 @@ final readonly class CrudContext
     ) {
     }
 
-    public function isAdminSurface(): bool
+    public function isAdmin(): bool
     {
         return 'admin' === $this->surface;
     }

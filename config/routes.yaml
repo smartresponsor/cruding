@@ -10,6 +10,3 @@ cruding_api_crud:
 #   /vendor/attachment/media/edit/123
 cruding_crud:
     resource: 'routes/cruding_crud.yaml'
-
-cruding_surface:
-    resource: 'routes/cruding_surface.yaml'

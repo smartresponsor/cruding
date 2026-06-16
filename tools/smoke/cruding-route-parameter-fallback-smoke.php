@@ -7,7 +7,6 @@ $servicesPath = $root.'/config/services.yaml';
 $routes = [
     $root.'/config/routes/cruding_crud.yaml',
     $root.'/config/routes/cruding_api_crud.yaml',
-    $root.'/config/routes/cruding_surface.yaml',
 ];
 
 $services = file_get_contents($servicesPath);
@@ -65,4 +64,4 @@ foreach (['assign', 'approve', 'pay'] as $operationToken) {
     }
 }
 
-fwrite(STDOUT, "PASS: Cruding parameters remain available as container fallbacks, but route YAML no longer uses semantic CRUD regex parameters.\n");
+fwrite(STDOUT, "PASS: Cruding parameters remain available as container fallbacks, and tokenized CRUD/API routes stay structural.\n");

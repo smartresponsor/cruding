@@ -25,7 +25,7 @@ assert(str_contains($apiRoutes, 'cruding_api_tokenized_catch_all:'), 'Missing to
 assert(str_contains($apiRoutes, 'path: /api/{crudPath}'), 'API route must capture raw API path for PHP token resolver.');
 assert(!str_contains($apiRoutes, 'resourcePath:'), 'API route YAML must not contain semantic resourcePath requirements.');
 assert(strpos($routeIndex, 'cruding_api_crud:') < strpos($routeIndex, 'cruding_crud:'), 'API catch-all must be imported before generic CRUD catch-all.');
-assert(strpos($routeIndex, 'cruding_crud:') < strpos($routeIndex, 'cruding_surface:'), 'Tokenized CRUD catch-all must be imported before legacy surface fallback routes.');
+assert(!str_contains($routeIndex, 'cruding_surface:'), 'Legacy surface route family must not be imported.');
 
 foreach (['resolveWeb', 'resolveApi', 'resolveTokens', 'consumeActorScope', 'ACTOR_SCOPE_MY', 'operationTokens', 'identifierField', 'surfaceFor'] as $needle) {
     assert(str_contains($resolver, $needle), sprintf('Tokenized resolver must expose %s.', $needle));

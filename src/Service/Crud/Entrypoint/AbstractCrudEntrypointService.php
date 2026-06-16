@@ -13,7 +13,7 @@ use App\Cruding\ServiceInterface\Crud\Entrypoint\CrudGroundedEntrypointInterface
 use App\Cruding\ServiceInterface\Crud\Entrypoint\CrudPatchEntrypointInterface;
 use App\Cruding\ServiceInterface\Crud\Entrypoint\CrudPostEntrypointInterface;
 use App\Cruding\ServiceInterface\Crud\Entrypoint\CrudPutEntrypointInterface;
-use App\Cruding\Value\Surface\CrudSurfaceContract;
+use App\Cruding\Value\CrudContract;
 use Symfony\Component\HttpFoundation\Response;
 
 abstract class AbstractCrudEntrypointService implements CrudEntrypointServiceInterface, CrudGroundedEntrypointInterface, CrudGetEntrypointInterface, CrudPostEntrypointInterface, CrudPutEntrypointInterface, CrudPatchEntrypointInterface, CrudDeleteEntrypointInterface
@@ -23,27 +23,27 @@ abstract class AbstractCrudEntrypointService implements CrudEntrypointServiceInt
         return true;
     }
 
-    public function get(CrudEntrypointContext $context): CrudEntrypointResult|Response|CrudSurfaceContract|null
+    public function get(CrudEntrypointContext $context): CrudEntrypointResult|Response|CrudContract|null
     {
         return null;
     }
 
-    public function post(CrudEntrypointContext $context): CrudEntrypointResult|Response|CrudSurfaceContract|null
+    public function post(CrudEntrypointContext $context): CrudEntrypointResult|Response|CrudContract|null
     {
         return null;
     }
 
-    public function put(CrudEntrypointContext $context): CrudEntrypointResult|Response|CrudSurfaceContract|null
+    public function put(CrudEntrypointContext $context): CrudEntrypointResult|Response|CrudContract|null
     {
         return null;
     }
 
-    public function patch(CrudEntrypointContext $context): CrudEntrypointResult|Response|CrudSurfaceContract|null
+    public function patch(CrudEntrypointContext $context): CrudEntrypointResult|Response|CrudContract|null
     {
         return null;
     }
 
-    public function delete(CrudEntrypointContext $context): CrudEntrypointResult|Response|CrudSurfaceContract|null
+    public function delete(CrudEntrypointContext $context): CrudEntrypointResult|Response|CrudContract|null
     {
         return null;
     }

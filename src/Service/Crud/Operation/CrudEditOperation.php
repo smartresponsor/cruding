@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Cruding\Service\Crud\Operation;
 
+use App\Cruding\Service\Crud\CrudContractFactory;
 use App\Cruding\Service\Crud\CrudNotFoundResponseFactory;
 use App\Cruding\Service\Crud\Entrypoint\CrudEntrypointOperationRunner;
-use App\Cruding\Service\Crud\Surface\CrudSurfaceContractFactory;
 use App\Cruding\ServiceInterface\Crud\CrudAccessContextBuilderInterface;
 use App\Cruding\ServiceInterface\Crud\CrudContextResolverInterface;
 use App\Cruding\ServiceInterface\Crud\CrudFormHandlerInterface;
@@ -15,7 +15,7 @@ use App\Cruding\ServiceInterface\Crud\CrudObjectFinderInterface;
 use App\Cruding\ServiceInterface\Crud\CrudPageDefinitionProviderInterface;
 use App\Cruding\ServiceInterface\Crud\CrudRouteNameResolverInterface;
 use App\Cruding\ServiceInterface\Crud\Operation\CrudEditOperationInterface;
-use App\Cruding\Value\Surface\CrudSurfaceContract;
+use App\Cruding\Value\CrudContract;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -31,14 +31,14 @@ final readonly class CrudEditOperation implements CrudEditOperationInterface
         private CrudAccessContextBuilderInterface $accessContextBuilder,
         private CrudPageDefinitionProviderInterface $pageDefinitionProvider,
         private CrudMutationGuardInterface $mutationGuard,
-        private CrudSurfaceContractFactory $surfaceContractFactory,
+        private CrudContractFactory $crudContractFactory,
         private CrudNotFoundResponseFactory $notFoundResponseFactory,
         private UrlGeneratorInterface $urlGenerator,
         private CrudEntrypointOperationRunner $entrypointRunner,
     ) {
     }
 
-    public function handle(Request $request): Response|CrudSurfaceContract
+    public function handle(Request $request): Response|CrudContract
     {
         $context = $this->contextResolver->tryResolve($request);
         if (null === $context) {
@@ -74,6 +74,6 @@ final readonly class CrudEditOperation implements CrudEditOperationInterface
 
         $page = $this->pageDefinitionProvider->provideEdit($context, $object, $form->createView());
 
-        return $this->surfaceContractFactory->create($page, $object, $form->createView());
+        return $this->crudContractFactory->create($page, $object, $form->createView());
     }
 }

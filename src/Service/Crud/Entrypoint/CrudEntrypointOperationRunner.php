@@ -7,7 +7,7 @@ namespace App\Cruding\Service\Crud\Entrypoint;
 use App\Cruding\Dto\Crud\CrudContext;
 use App\Cruding\Dto\Crud\Entrypoint\CrudEntrypointContext;
 use App\Cruding\Dto\Crud\Entrypoint\CrudEntrypointResult;
-use App\Cruding\Value\Surface\CrudSurfaceContract;
+use App\Cruding\Value\CrudContract;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -51,7 +51,7 @@ final readonly class CrudEntrypointOperationRunner
         ]);
     }
 
-    public function tryRun(Request $request, CrudContext $crudContext, ?object $object = null): Response|CrudSurfaceContract|null
+    public function tryRun(Request $request, CrudContext $crudContext, ?object $object = null): Response|CrudContract|null
     {
         $result = $this->run($request, $crudContext, $object);
 

@@ -7,10 +7,10 @@ require_once __DIR__.'/../../src/Service/Crud/CrudReservedRouteTokenPolicy.php';
 use App\Cruding\Service\Crud\CrudReservedRouteTokenPolicy;
 
 $configPath = __DIR__.'/../../config/cruding_reserved_token.yaml';
-$surfaceTokens = readParameterTokenList($configPath, 'cruding.reserved_route_token.surface');
+$routeTokens = readParameterTokenList($configPath, 'cruding.reserved_route_token.surface');
 $operationTokens = readParameterTokenList($configPath, 'cruding.reserved_route_token.operation');
 
-$runtimePolicy = new CrudReservedRouteTokenPolicy($surfaceTokens, $operationTokens);
+$runtimePolicy = new CrudReservedRouteTokenPolicy($routeTokens, $operationTokens);
 foreach (['index', 'show', 'import', 'assign', 'approve', 'pay'] as $token) {
     assert('reserved_operation_token_not_routed' === $runtimePolicy->reasonForIdentityToken($token), sprintf('Expected operation token %s to be reserved as identity.', $token));
 }

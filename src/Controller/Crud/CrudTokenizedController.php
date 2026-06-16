@@ -10,14 +10,14 @@ use App\Cruding\Service\Crud\CrudActorScopeContextResolver;
 use App\Cruding\Service\Crud\CrudNotFoundResponseFactory;
 use App\Cruding\Service\Crud\CrudTokenizedRouteIntentResolver;
 use App\Cruding\Service\Crud\Entrypoint\CrudEntrypointOperationRunner;
-use App\Cruding\Service\Surface\CrudRouteMapMatcher;
+use App\Cruding\Service\CrudRouteMapMatcher;
 use App\Cruding\ServiceInterface\Crud\CrudContextResolverInterface;
 use App\Cruding\ServiceInterface\Crud\Operation\CrudCreateOperationInterface;
 use App\Cruding\ServiceInterface\Crud\Operation\CrudDeleteOperationInterface;
 use App\Cruding\ServiceInterface\Crud\Operation\CrudEditOperationInterface;
 use App\Cruding\ServiceInterface\Crud\Operation\CrudIndexOperationInterface;
 use App\Cruding\ServiceInterface\Crud\Operation\CrudShowOperationInterface;
-use App\Cruding\Value\Surface\CrudSurfaceContract;
+use App\Cruding\Value\CrudContract;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -59,7 +59,7 @@ final class CrudTokenizedController extends AbstractController
     ) {
     }
 
-    public function __invoke(Request $request): Response|CrudSurfaceContract
+    public function __invoke(Request $request): Response|CrudContract
     {
         $intent = $this->intentResolver->resolveWeb($request);
         if (null === $intent || '' === $intent->resourcePath) {
@@ -84,7 +84,7 @@ final class CrudTokenizedController extends AbstractController
         return $this->runEntrypointOnly($request, $intent);
     }
 
-    private function runEntrypointOnly(Request $request, CrudTokenizedRouteIntent $intent): Response|CrudSurfaceContract
+    private function runEntrypointOnly(Request $request, CrudTokenizedRouteIntent $intent): Response|CrudContract
     {
         $context = $this->contextResolver->tryResolve($request) ?? $this->syntheticContext($intent);
         $result = $this->entrypointRunner->run($request, $context);
@@ -104,7 +104,7 @@ final class CrudTokenizedController extends AbstractController
     {
         $request->attributes->set('resourcePath', $intent->resourcePath);
         $request->attributes->set('_crud_operation', $intent->operation);
-        $request->attributes->set('_crud_surface', $intent->surface);
+        $request->attributes->set('_crud_scope', $intent->surface);
         $request->attributes->set('_crud_route_family', $intent->routeFamily);
         $request->attributes->set('_crud_route_tokens', $intent->tokens);
         $this->actorScopeContextResolver->apply($request, $intent);

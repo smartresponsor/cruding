@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Cruding\Dto\Crud\Entrypoint;
 
-use App\Cruding\Value\Surface\CrudSurfaceContract;
+use App\Cruding\Value\CrudContract;
 use Symfony\Component\HttpFoundation\Response;
 
 final readonly class CrudEntrypointResult
 {
     public const STATUS_CONTINUE_DEFAULT = 'continue_default';
     public const STATUS_RESPONSE = 'response';
-    public const STATUS_SURFACE_CONTRACT = 'surface_contract';
+    public const STATUS_CRUD_CONTRACT = 'surface_contract';
     public const STATUS_NOT_GROUNDED = 'not_grounded';
     public const STATUS_ENTRYPOINT_GROUNDING_FAILED = 'entrypoint_grounding_failed';
     public const STATUS_ENTRYPOINT_HOOK_FAILED = 'entrypoint_hook_failed';
@@ -24,7 +24,7 @@ final readonly class CrudEntrypointResult
      */
     private function __construct(
         private ?Response $response,
-        private ?CrudSurfaceContract $surfaceContract,
+        private ?CrudContract $crudContract,
         private bool $continueDefault,
         public string $status,
         public array $diagnostics = [],
@@ -41,7 +41,7 @@ final readonly class CrudEntrypointResult
         return new self($response, null, false, $status, $diagnostics);
     }
 
-    public static function surfaceContract(CrudSurfaceContract $contract, string $status = self::STATUS_SURFACE_CONTRACT, array $diagnostics = []): self
+    public static function crudContract(CrudContract $contract, string $status = self::STATUS_CRUD_CONTRACT, array $diagnostics = []): self
     {
         return new self(null, $contract, false, $status, $diagnostics);
     }
@@ -62,7 +62,7 @@ final readonly class CrudEntrypointResult
 
         return new self(
             $this->response,
-            $this->surfaceContract,
+            $this->crudContract,
             $this->continueDefault,
             $this->status,
             array_replace_recursive($this->diagnostics, $diagnostics),
@@ -84,11 +84,11 @@ final readonly class CrudEntrypointResult
 
     public function hasPayload(): bool
     {
-        return null !== $this->response || null !== $this->surfaceContract;
+        return null !== $this->response || null !== $this->crudContract;
     }
 
-    public function payload(): Response|CrudSurfaceContract|null
+    public function payload(): Response|CrudContract|null
     {
-        return $this->response ?? $this->surfaceContract;
+        return $this->response ?? $this->crudContract;
     }
 }

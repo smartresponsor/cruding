@@ -83,7 +83,7 @@ final class CrudRuntimeRouteMatchSmokeCommand extends Command
 
         if (!$skipDefaults) {
             $reservedPaths = array_values(array_unique([...self::DEFAULT_RESERVED_PATHS, ...$reservedPaths]));
-            $crudingPaths = array_values(array_unique([...$this->defaultCrudingPaths($policy->allowedResourceTokens, $policy->surfaceTokens), ...$crudingPaths]));
+            $crudingPaths = array_values(array_unique([...$this->defaultCrudingPaths($policy->allowedResourceTokens, $policy->routeTokens), ...$crudingPaths]));
         }
 
         $output->writeln('<info>Cruding runtime route match smoke</info>');
@@ -146,25 +146,25 @@ final class CrudRuntimeRouteMatchSmokeCommand extends Command
 
     /**
      * @param list<string> $allowedResourceTokens
-     * @param list<string> $surfaceTokens
+     * @param list<string> $routeTokens
      *
      * @return list<string>
      */
-    private function defaultCrudingPaths(array $allowedResourceTokens, array $surfaceTokens): array
+    private function defaultCrudingPaths(array $allowedResourceTokens, array $routeTokens): array
     {
         if ([] === $allowedResourceTokens) {
             return [];
         }
 
         $resource = $allowedResourceTokens[0];
-        $surfaceToken = $surfaceTokens[0] ?? 'show';
+        $routeToken = $routeTokens[0] ?? 'show';
 
         return [
             '/'.$resource,
             '/'.$resource.'/',
             '/api/'.$resource,
             '/api/'.$resource.'/',
-            '/'.$resource.'/attachment/media/'.$surfaceToken.'/123',
+            '/'.$resource.'/attachment/media/'.$routeToken.'/123',
         ];
     }
 

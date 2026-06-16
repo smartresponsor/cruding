@@ -36,7 +36,7 @@ final readonly class CrudContextResolver implements CrudContextResolverInterface
             return null;
         }
 
-        $surface = (string) $request->attributes->get('_crud_surface', 'public');
+        $surface = (string) $request->attributes->get('_crud_scope', 'public');
         $operation = (string) $request->attributes->get('_crud_operation', 'index');
         $entityClass = $this->entityClassResolver->tryResolve($resourcePath);
         if (null === $entityClass) {

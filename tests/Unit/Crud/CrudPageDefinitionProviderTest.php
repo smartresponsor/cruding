@@ -15,7 +15,7 @@ use PHPUnit\Framework\TestCase;
 
 final class CrudPageDefinitionProviderTest extends TestCase
 {
-    public function testProvideIndexBuildsSurfaceReadyPageDefinition(): void
+    public function testProvideIndexBuildsReadyPageDefinition(): void
     {
         $context = new CrudContext('public', 'index', 'product', 'App\\Cruding\\Entity\\Product', 'slug', null, 'App\\Cruding\\Form\\ProductType', 'crud');
         $access = new CrudAccessContext(
@@ -98,11 +98,11 @@ final class CrudPageDefinitionProviderTest extends TestCase
         $page = $provider->provideIndex($context);
 
         self::assertSame('product index', $page->title);
-        self::assertSame('crud/index.html.twig', $page->template);
+        self::assertSame('index', $page->template);
         self::assertSame($objects, $page->objects);
         self::assertCount(1, $page->actions);
         self::assertSame('new', $page->actions[0]->nameEntity);
-        self::assertSame('cruding_new', $page->actions[0]->routeName);
+        self::assertSame('cruding_tokenized_catch_all', $page->actions[0]->routeName);
         self::assertSame('product', $page->meta['resourcePath']);
     }
 
@@ -265,7 +265,7 @@ final class CrudPageDefinitionProviderTest extends TestCase
         $page = $provider->provideShow($context, $object);
 
         self::assertSame('product show', $page->title);
-        self::assertSame('crud/show.html.twig', $page->template);
+        self::assertSame('show', $page->template);
         self::assertSame([$object], $page->objects);
         self::assertCount(2, $page->actions);
         self::assertSame('index', $page->actions[0]->nameEntity);

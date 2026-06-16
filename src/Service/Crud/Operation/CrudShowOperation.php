@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace App\Cruding\Service\Crud\Operation;
 
+use App\Cruding\Service\Crud\CrudContractFactory;
 use App\Cruding\Service\Crud\CrudNotFoundResponseFactory;
 use App\Cruding\Service\Crud\CrudReservedRouteTokenPolicy;
 use App\Cruding\Service\Crud\Entrypoint\CrudEntrypointOperationRunner;
-use App\Cruding\Service\Crud\Surface\CrudSurfaceContractFactory;
 use App\Cruding\ServiceInterface\Crud\CrudAccessContextBuilderInterface;
 use App\Cruding\ServiceInterface\Crud\CrudContextResolverInterface;
 use App\Cruding\ServiceInterface\Crud\CrudObjectFinderInterface;
 use App\Cruding\ServiceInterface\Crud\CrudPageDefinitionProviderInterface;
 use App\Cruding\ServiceInterface\Crud\Operation\CrudShowOperationInterface;
-use App\Cruding\Value\Surface\CrudSurfaceContract;
+use App\Cruding\Value\CrudContract;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
@@ -25,20 +25,20 @@ final readonly class CrudShowOperation implements CrudShowOperationInterface
         private CrudObjectFinderInterface $objectFinder,
         private CrudAccessContextBuilderInterface $accessContextBuilder,
         private CrudPageDefinitionProviderInterface $pageDefinitionProvider,
-        private CrudSurfaceContractFactory $surfaceContractFactory,
+        private CrudContractFactory $crudContractFactory,
         private CrudNotFoundResponseFactory $notFoundResponseFactory,
         private CrudReservedRouteTokenPolicy $reservedRouteTokenPolicy,
         private CrudEntrypointOperationRunner $entrypointRunner,
     ) {
     }
 
-    public function handle(Request $request): Response|CrudSurfaceContract
+    public function handle(Request $request): Response|CrudContract
     {
         $reservedTokenReason = $this->reservedTokenReason($request);
         if (null !== $reservedTokenReason) {
             return $this->notFoundResponseFactory->create($request, $reservedTokenReason, [
                 'token' => (string) $request->attributes->get('slug', ''),
-                'reservedSurfaceTokens' => $this->reservedRouteTokenPolicy->surfaceTokens(),
+                'reservedTokens' => $this->reservedRouteTokenPolicy->routeTokens(),
                 'reservedOperationTokens' => $this->reservedRouteTokenPolicy->operationTokens(),
                 'interpretation' => 'Classic CRUD show grammar matched, but the identity token is reserved for a business surface or CRUD operation; Cruding refuses to treat it as an entity slug.',
             ]);
@@ -70,7 +70,7 @@ final readonly class CrudShowOperation implements CrudShowOperationInterface
             return $entrypointResult;
         }
 
-        return $this->surfaceContractFactory->create($this->pageDefinitionProvider->provideShow($context, $object), $object);
+        return $this->crudContractFactory->create($this->pageDefinitionProvider->provideShow($context, $object), $object);
     }
 
     private function reservedTokenReason(Request $request): ?string

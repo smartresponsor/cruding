@@ -6,10 +6,10 @@ namespace App\Cruding\ServiceInterface\Crud\Entrypoint;
 
 use App\Cruding\Dto\Crud\Entrypoint\CrudEntrypointContext;
 use App\Cruding\Dto\Crud\Entrypoint\CrudEntrypointResult;
-use App\Cruding\Value\Surface\CrudSurfaceContract;
+use App\Cruding\Value\CrudContract;
 use Symfony\Component\HttpFoundation\Response;
 
 interface CrudPostEntrypointInterface extends CrudEntrypointServiceInterface
 {
-    public function post(CrudEntrypointContext $context): CrudEntrypointResult|Response|CrudSurfaceContract|null;
+    public function post(CrudEntrypointContext $context): CrudEntrypointResult|Response|CrudContract|null;
 }

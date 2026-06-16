@@ -12,7 +12,7 @@ use App\Cruding\ServiceInterface\Crud\Entrypoint\CrudGroundedEntrypointInterface
 use App\Cruding\ServiceInterface\Crud\Entrypoint\CrudPatchEntrypointInterface;
 use App\Cruding\ServiceInterface\Crud\Entrypoint\CrudPostEntrypointInterface;
 use App\Cruding\ServiceInterface\Crud\Entrypoint\CrudPutEntrypointInterface;
-use App\Cruding\Value\Surface\CrudSurfaceContract;
+use App\Cruding\Value\CrudContract;
 use Symfony\Component\HttpFoundation\Response;
 
 final class CrudEntrypointInvoker
@@ -189,8 +189,8 @@ final class CrudEntrypointInvoker
             return CrudEntrypointResult::response($result, diagnostics: ['resolution' => $resolutionDiagnostics]);
         }
 
-        if ($result instanceof CrudSurfaceContract) {
-            return CrudEntrypointResult::surfaceContract($result, diagnostics: ['resolution' => $resolutionDiagnostics]);
+        if ($result instanceof CrudContract) {
+            return CrudEntrypointResult::crudContract($result, diagnostics: ['resolution' => $resolutionDiagnostics]);
         }
 
         if (null === $result) {

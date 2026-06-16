@@ -13,14 +13,14 @@ final class CrudRuntimeRouteGuardPolicyBuilder
 {
     /**
      * @param list<string> $defaultReservedRootTokens
-     * @param list<string> $defaultSurfaceTokens
+     * @param list<string> $defaultTokens
      * @param list<string> $defaultOperationTokens
      * @param list<string> $defaultResourcePathReservedTokens
      */
     public function __construct(
         private readonly CrudRuntimeTokenNormalizer $normalizer,
         private readonly array $defaultReservedRootTokens = [],
-        private readonly array $defaultSurfaceTokens = [],
+        private readonly array $defaultTokens = [],
         private readonly array $defaultOperationTokens = [],
         private readonly array $defaultResourcePathReservedTokens = [],
     ) {
@@ -28,26 +28,26 @@ final class CrudRuntimeRouteGuardPolicyBuilder
 
     /**
      * @param list<string> $configuredReservedTokens
-     * @param list<string> $configuredSurfaceTokens
+     * @param list<string> $configuredTokens
      * @param list<string> $configuredOperationTokens
      * @param list<string> $configuredResourcePathReservedTokens
      */
     public function build(
         string $scopeRaw,
         string $entityRaw,
-        string $surfaceTokenRaw,
+        string $routeTokenRaw,
         string $reservedRaw,
         array $configuredReservedTokens = [],
-        array $configuredSurfaceTokens = [],
+        array $configuredTokens = [],
         array $configuredOperationTokens = [],
         array $configuredResourcePathReservedTokens = [],
     ): CrudRuntimeRouteGuardPolicy {
         $scopeTokens = $this->normalizer->csvToTokenList($scopeRaw);
         $entityTokens = $this->normalizer->csvToTokenList($entityRaw);
-        $runtimeSurfaceTokens = $this->normalizer->csvToTokenList($surfaceTokenRaw);
+        $runtimeTokens = $this->normalizer->csvToTokenList($routeTokenRaw);
         $runtimeReservedTokens = $this->normalizer->csvToTokenList($reservedRaw);
 
-        $surfaceTokens = $this->mergeTokenLists($this->defaultSurfaceTokens, $configuredSurfaceTokens, $runtimeSurfaceTokens);
+        $routeTokens = $this->mergeTokenLists($this->defaultTokens, $configuredTokens, $runtimeTokens);
         $operationTokens = $this->mergeTokenLists($this->defaultOperationTokens, $configuredOperationTokens);
         $resourcePathReservedTokens = $this->mergeTokenLists($this->defaultResourcePathReservedTokens, $configuredResourcePathReservedTokens);
         $reservedRootTokens = $this->mergeTokenLists(
@@ -72,14 +72,14 @@ final class CrudRuntimeRouteGuardPolicyBuilder
 
         $allowedResourceTokens = array_values($allowed);
         $resourceRequirement = $this->normalizer->alternationRequirement($allowedResourceTokens);
-        $surfaceTokenRequirement = $this->normalizer->alternationRequirement($surfaceTokens);
-        $identitySlugRequirement = $this->identitySlugRequirement($surfaceTokens, $operationTokens);
-        $resourcePathRequirement = $this->resourcePathRequirement($resourceRequirement, $surfaceTokens, $operationTokens, $resourcePathReservedTokens);
+        $routeTokenRequirement = $this->normalizer->alternationRequirement($routeTokens);
+        $identitySlugRequirement = $this->identitySlugRequirement($routeTokens, $operationTokens);
+        $resourcePathRequirement = $this->resourcePathRequirement($resourceRequirement, $routeTokens, $operationTokens, $resourcePathReservedTokens);
 
         return new CrudRuntimeRouteGuardPolicy(
             scopeTokens: $scopeTokens,
             entityTokens: $entityTokens,
-            surfaceTokens: $surfaceTokens,
+            routeTokens: $routeTokens,
             reservedRootTokens: $reservedRootTokens,
             operationTokens: $operationTokens,
             resourcePathReservedTokens: $resourcePathReservedTokens,
@@ -87,23 +87,23 @@ final class CrudRuntimeRouteGuardPolicyBuilder
             conflictingEntityTokens: array_values($conflicts),
             resourceRequirement: $resourceRequirement,
             resourcePathRequirement: $resourcePathRequirement,
-            surfaceTokenRequirement: $surfaceTokenRequirement,
+            routeTokenRequirement: $routeTokenRequirement,
             identitySlugRequirement: $identitySlugRequirement,
         );
     }
 
     /**
-     * @param list<string> $surfaceTokens
+     * @param list<string> $routeTokens
      * @param list<string> $operationTokens
      * @param list<string> $resourcePathReservedTokens
      */
     private function resourcePathRequirement(
         string $resourceRequirement,
-        array $surfaceTokens,
+        array $routeTokens,
         array $operationTokens,
         array $resourcePathReservedTokens,
     ): string {
-        $reservedTokens = $this->mergeTokenLists($surfaceTokens, $operationTokens, $resourcePathReservedTokens);
+        $reservedTokens = $this->mergeTokenLists($routeTokens, $operationTokens, $resourcePathReservedTokens);
 
         if ([] === $reservedTokens) {
             return sprintf('%s(?:/[a-z0-9][a-z0-9_-]*)*', $resourceRequirement);
@@ -119,12 +119,12 @@ final class CrudRuntimeRouteGuardPolicyBuilder
     }
 
     /**
-     * @param list<string> $surfaceTokens
+     * @param list<string> $routeTokens
      * @param list<string> $operationTokens
      */
-    private function identitySlugRequirement(array $surfaceTokens, array $operationTokens): string
+    private function identitySlugRequirement(array $routeTokens, array $operationTokens): string
     {
-        $reservedTokens = $this->mergeTokenLists($surfaceTokens, $operationTokens);
+        $reservedTokens = $this->mergeTokenLists($routeTokens, $operationTokens);
         if ([] === $reservedTokens) {
             return '[A-Za-z0-9][A-Za-z0-9_-]*';
         }

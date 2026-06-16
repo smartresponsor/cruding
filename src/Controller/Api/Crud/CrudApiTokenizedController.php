@@ -60,7 +60,7 @@ final class CrudApiTokenizedController extends AbstractController
     {
         $request->attributes->set('resourcePath', $intent->resourcePath);
         $request->attributes->set('_crud_operation', $intent->operation);
-        $request->attributes->set('_crud_surface', $intent->surface);
+        $request->attributes->set('_crud_scope', $intent->surface);
         $request->attributes->set('_crud_route_family', $intent->routeFamily);
         $request->attributes->set('_crud_route_tokens', $intent->tokens);
         $this->actorScopeContextResolver->apply($request, $intent);
