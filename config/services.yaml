@@ -75,9 +75,6 @@ services:
     App\Cruding\Builder\:
         resource: '../src/Builder/'
 
-    App\Cruding\Dispatcher\:
-        resource: '../src/Dispatcher/'
-
     App\Cruding\Factory\:
         resource: '../src/Factory/'
 
