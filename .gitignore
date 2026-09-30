@@ -7,8 +7,6 @@
 /.env.local
 *.zip
 /.gating/
-!/.gating/
-!/.gating/README.md
 /.console-mcp/
 .DS_Store
 Thumbs.db
