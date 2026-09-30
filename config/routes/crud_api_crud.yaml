@@ -1,6 +1,14 @@
 # API CRUD classification is owned by HTTP method plus URI shape.
 # Explicit component API routes must be imported before these generic routes.
 
+cruding_api_capabilities:
+    path: /api/{apiVersion}/_crud/{resourcePath}/capabilities
+    controller: App\Cruding\Controller\Api\CrudApiCapabilityController
+    methods: [GET]
+    defaults: { _crud_view: public }
+    requirements:
+        apiVersion: 'v[1-9][0-9]?'
+
 cruding_api_read:
     path: /api/{apiVersion}/{crudPath}
     controller: App\Cruding\Controller\Api\CrudApiController

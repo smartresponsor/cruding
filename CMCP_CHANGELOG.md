@@ -1,6 +1,45 @@
 
 # CMCP_CHANGELOG
 
+## 2026-09-29 — Inspecting RC remediation (engine-20260930022842-cruding-e48e1c)
+
+- Baseline: branch `cruding-rc-bulk-mutation-v2` at `1c291877721e7db57be69e5f9577534b023c279c`, synchronized with its upstream and dirty with pre-existing API capability/route-manifest work that is preserved.
+- Read: root Cruding contracts and current diffs; Objecting, Viewing, Interfacing, Gating, Canonization contour; durable CanonScanning Inspecting report `20260929-030002/repositories/Cruding.inspecting.json`; relevant source/compiler wiring and tests.
+- Market baseline: mature Symfony CRUD systems separate CRUD actions and extension hooks rather than concentrating all workflow dependencies in a single controller; this supports typed dispatch/responding collaborators while Cruding retains generic CRUD ownership.
+- Canonization rules consulted: Canon001 (technical-role-first), Canon002 (interface mirroring), Canon003 (explicit DTO), Canon008 (Composer dependency integrity), Canon014 (executable responsibility), Canon019 (no competing layer taxonomy), Canon021 (Cruding owns generic CRUD), Canon050 (no runtime container/service-locator access).
+- Target mapping: remediation stays under existing `Controller`, `Service/Operation`, `Responder`, and `DependencyInjection` technical roles; no new foreign runtime dependency is introduced; generic CRUD remains in Cruding; container integration remains compiler/bootstrap-only.
+- Inspecting baseline: 28 findings (3 high, 25 medium), Semgrep 0 findings. RC-critical highs are `CrudController` constructor breadth (14), `CrudEditOperation` constructor breadth (12), and runtime `CrudResourceServiceLocator` container access. Medium heuristic findings are tracked separately unless an executable canon/gate promotes them.
+- Selected RC workstream: extract typed operation dispatch, extract edit response construction, and replace runtime container access with compile-time-discovered lazy service closures plus metadata; then run deterministic repository gates and re-run Inspecting.
+- Growth workstream: further medium-complexity decomposition, richer diagnostics/observability, and broader DX improvements remain post-RC unless required by gates.
+- Material risks: preserve operation aliases and return unions, keep lazy host-service resolution, avoid eager service instantiation, and do not absorb the pre-existing API capability work into unrelated edits.
+
+### Что имеем? Что осталось?
+
+- Имеем: RC-critical remediation implemented. `CrudController` delegates generic operation aliases to `CrudOperationDispatcher`; `CrudEditOperation` delegates response construction to `CrudEditResponder`; `CrudResourceServiceLocator` no longer depends on PSR/Symfony container access and receives compile-time lazy closures plus type metadata.
+- Verification: changed PHP lint GREEN; Composer strict/check-lock GREEN; production manifest validation GREEN; `check:cruding` GREEN (all smokes plus 91 tests / 458 assertions); CS GREEN; PHPStan GREEN with 0 errors; Gating GREEN with 0 failures/warnings; full `quality` GREEN.
+- Inspecting after mutation: 27 findings, all medium; 0 high, PHPStan 0, Semgrep 0. The original three high findings are gone. Remaining medium complexity/cohesion observations are growth/post-RC backlog unless promoted by a future hard canon/gate.
+- Dependency contour: Objecting, Viewing, and Interfacing contracts were read as application-context dependencies. Cruding has no first-party runtime imports of their namespaces, so Canon008 does not justify inventing reverse Composer dependencies in the Cruding package; Viewing/Interfacing declare Cruding on their consuming side. Cruding development/production manifests remain internally consistent and valid.
+- Runtime/UI applicability: this pass changes internal dispatch/DI architecture only; no user-visible UI, navigation, form, or browser-flow surface changed, so visual/browser evidence is not applicable.
+- Git ownership: concurrent/pre-existing OpenAPI/capability, failure-provider, Composer, route-manifest, and untracked lifecycle/API work is preserved and excluded from this remediation commit where possible. `CMCP_CHANGELOG.md` also contains concurrent orchestration entries and therefore remains a shared worktree journal rather than being silently absorbed into an unrelated commit.
+
+Git integration: signed commit `faaf9596e5e82c87fec1206d15026e1126fd5cbf` (`Harden Cruding operation dispatch and DI`) was pushed to `origin/cruding-rc-bulk-mutation-v2`. Post-push branch state is ahead 0 / behind 0. Fourteen concurrent/pre-existing dirty paths remain intentionally preserved and are not an integration blocker for the published remediation.
+
+Осталось: no RC-critical work remains for this Inspecting remediation front. Medium Inspecting observations remain a separate growth backlog.
+
+## 2026-09-29 — Canon/OpenAPI RC remediation
+
+- Reconnaissance: read the authoritative engine specification, current Cruding AGENTS.md, README.md, Composer manifests, manifest, route surface, current dirty Git state, supplied CanonScanning RED report, and supplied Inspecting report. Mandatory dependency/canon contour was checked against Objecting, Viewing, Interfacing, Gating, and Canonization reference material available through Console MCP.
+- Git baseline: branch cruding-rc-bulk-mutation-v2 at 1c291877721e7db57be69e5f9577534b023c279c, tracking origin/cruding-rc-bulk-mutation-v2, ahead 0 / behind 0, with pre-existing API capability/route/provider/test work preserved in the worktree.
+- Canonization rules consulted directly: Canon047, Canon050, Canon056, Canon058, Canon059, Canon060, Canon061, Canon062, and Canon063. Current remediation maps the existing external API surface to Canon058/059 canonical source ownership, Canon061 producer dependency, and Canon056/063 path/method parity. Canon047/050 remain separate hard architectural fronts and are not conflated with OpenAPI remediation.
+- Market/OSS baseline: mature Symfony/API ecosystems treat machine-readable API contracts, explicit HTTP method inventories, stable problem responses, and discoverable resource capabilities as independent public contracts. RC-critical work is deterministic runtime/OpenAPI parity and producer ownership; growth work remains richer generated schemas, examples, SDK-oriented metadata, async bulk-operation documentation, and developer portal UX.
+- Material risks: generic Cruding routes encode grammar inside {crudPath} and remain Cruding-owned; the OpenAPI source documents the bounded delivery surface without moving grammar ownership into Gating or another component. Existing dirty work is preserved rather than reset or overwritten.
+- Gates selected after implementation: Composer lock/manifest validation, Cruding canon/smoke/PHPUnit gate, PHPStan, CS check, changed-file PHP lint, Gating, Inspecting after mutation, and final Git/branch inspection.
+
+### Что имеем? Что осталось?
+- Имеем: authoritative RED/Inspecting baseline, preserved dirty API work, direct Canonization mapping, selected OpenAPI RC remediation.
+- Осталось: refresh Composer lock, run deterministic gates, then address remaining hard canon fronts separately.
+
+
 ## 2026-09-20 — Cruding RC completion pass
 
 - Reconnaissance read the current Cruding `AGENTS.md`, `README.md`, `README.adoc`, `composer.json`, `MANIFEST.json`, source/service wiring, tests, scripts, staged/unstaged Git state, and the current bulk-mutation implementation. Mandatory helper contracts were reviewed from Objecting, Viewing, Interfacing, Gating, and Canonization; Collectioning and Tabling runtime contracts were additionally inspected because the bulk implementation imports them directly.

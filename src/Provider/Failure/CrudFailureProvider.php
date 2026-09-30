@@ -18,6 +18,11 @@ final class CrudFailureProvider implements FailureProviderInterface
 {
     public const string RESOURCE_NOT_FOUND = 'crud_not_found';
 
+    /**
+     * Provides the Cruding-owned failure definitions consumed by the shared failure registry.
+     *
+     * @return iterable<FailureDefinitionDTO>
+     */
     public function definitions(): iterable
     {
         yield new FailureDefinitionDTO(

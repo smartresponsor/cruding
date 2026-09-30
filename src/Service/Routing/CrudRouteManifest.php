@@ -19,9 +19,9 @@ final class CrudRouteManifest extends Loader
 {
     public const GRAMMAR_VERSION = 'cruding-route-manifest-v1';
 
-    private const API_CONTROLLER = 'App\\Controller\\Api\\Crud\\CrudApiController';
-    private const CRUD_CONTROLLER = 'App\\Controller\\Crud\\CrudController';
-    private const RESOURCE_CONTROLLER = 'App\\Controller\\Crud\\CrudResourceController';
+    private const API_CONTROLLER = 'App\\Cruding\\Controller\\Api\\CrudApiController';
+    private const CRUD_CONTROLLER = 'App\\Cruding\\Controller\\CrudController';
+    private const RESOURCE_CONTROLLER = 'App\\Cruding\\Controller\\CrudResourceController';
 
     public function __construct(
         #[Autowire('%kernel.project_dir%')]
