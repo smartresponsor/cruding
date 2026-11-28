@@ -1,6 +1,14 @@
 
 # CMCP_CHANGELOG
 
+## 2026-11-28 — Windows canonical closure
+
+- Signed reviewed merge 82599eaa7288806e7fd3beb862cd8ec34f430c12 integrates the accepted RC PR #24 (6ebb1cfb29f2b23ba76e1ab2c51a929540190dec) into master f4bac830274f1599ef537e2e4cc98ca875d89925 while retaining the canonical versioned API capability route, OpenAPI source, controller FQCNs, and both histories. Development/production requirements match, including Nelmio and Failing.
+- Candidate unit acceptance against the exact installed Host dependency graph: 91 tests / 458 assertions, no failures, 2 PHPUnit deprecations. Both manifests validated; three assertion-enabled route/config smoke checks passed. A fresh independent standalone install and complete static/Host acceptance remain separate gates.
+- Published all four previously unpublished commits: 537ddc9edfde29a2dbff8a206f3ce4ea54cf61a9, ea803464d2a5fd79fb6cfe8340021fb8f6b643d6, 0751f51c54008e6f1a29afe34c49221a2ab2a02a, 6c077256e0f4a6dad1509b45bb8f6325da37eccf. The divergent RC tip is preserved under checkpoint/archive-cruding-rc-local-20261128; no force push or branch deletion. Ignore rules match the historical tip; obsolete Dispatcher resource is absent. Compared historical runtime coverage: all method names from the four sampled test files survive (4/4, 7/9, 3/5, 3/7 respectively, old/current counts), and CrudResourceContract has no diff against cbb98dd. This is method-name survival evidence, not proof of complete semantic equivalence. Older overlapping and superseded branches remain preserved on GitHub; do not mechanically merge them.
+- Preserved seven old untracked engineering scripts with pre/post SHA256. The former pending local RC merge had the exact published PR #24 tree and was replaced with its fast-forward successor after verifying the index and absence of unstaged changes. The existing manual security workflow was retained unchanged; CI deferral follows owner direction and is not a security pass.
+- Production baseline unchanged. Full bilateral and Host acceptance pending.
+
 ## 2026-09-29 — Security workflow execution follow-up
 
 - Post-consolidation PR/push runs proved that the reconstructed historical security workflow fails before runner allocation: both Gitleaks and Semgrep jobs complete in about two seconds with no steps and no logs. The same failure existed on the original August security PR, so this is not a newly introduced scanner finding.
@@ -406,4 +414,39 @@ This wave confirms that targeting callable contract behavior is materially more 
 ### Что имеем? Что осталось?
 
 This wave delivered the largest recent line-coverage gain while still improving method coverage, confirming that large public runtime providers are the highest-value next targets. Remaining `HIGH_TEST_DEBT` is still driven by repository-wide line and method coverage; the next wave should prioritize `CrudRuntimeDecisionGuard`, `CrudObjectFinder`, `CrudApiExceptionSubscriber`, and other public runtime classes with meaningful uncovered behavior.
+
+## 2026-09-26 — engine-20260926085959-cruding-498a23
+
+### Reconnaissance and RC selection
+
+- Read the authoritative execution specification, Cruding repository contracts/documentation, current Composer manifests, Git state, mandatory Objecting/Viewing/Interfacing package contracts, Gating package contract, and Canonization normative text.
+- Market baseline: mature Symfony CRUD systems such as EasyAdmin expose explicit CRUD/batch actions, deterministic routing, authorization boundaries, functional tests, and extension points. Cruding's competitive responsibility remains generic application CRUD grammar/dispatch and neutral payload production; final rendering/navigation/business workflows remain outside this component.
+- Canonization rules consulted directly: Canon001, Canon021, Canon022, Canon023, Canon024, Canon033, Canon043, Canon045, and Canon052.
+- Target mapping: Cruding is a Symfony bundle without `bin/console` or `config/bundles.php`, so Canon022's standalone-app baseline is not applicable. Adding direct `viewing/view` or `interfacing/interface` dependencies would create circular package ownership because both consume Cruding; no such dependency was invented. Objecting/Viewing/Interfacing were still read as required application-contour contracts.
+- Current branch: `cruding-rc-bulk-mutation-v2`, HEAD `1a9131ce3075fb939c73d4654f26302111ac8df8`, upstream present, ahead by three commits. Pre-existing dirty state was classified rather than reset: `composer.json` contains Gating integration/license edits, `composer.prod.json` is an untracked production manifest, and `.gating/README.md` had been replaced by the owner-package README.
+- RC-critical workstream: make the current Gating/production-manifest integration deterministic and boundary-correct, without changing CRUD runtime semantics. Growth workstream remains broader Canon040 method/line coverage and richer host diagnostics.
+- Baseline verification exposed two factual blockers: `composer validate --strict --check-lock` reports the local lock is stale versus the edited development manifest; `composer gate` cannot run because `vendor/bin/gating` is not installed yet.
+
+### Material implementation
+
+- Restored `.gating/README.md` to the Canon052 consumer-artifact contract instead of embedding Gating owner policy/executable documentation inside the consumer repository.
+- Added the deterministic `validate:prod` Composer script for `composer.prod.json`, matching the production-manifest verification pattern used by sibling platform components.
+- Preserved the pre-existing `composer.json` Gating path dependency and the untracked path-independent `composer.prod.json`; no destructive cleanup, reset, stash, or unrelated-file overwrite was performed.
+- Attempted the required `gating/gate` package synchronization through Console MCP. The managed repository worker refused to start the heavy Composer update because runtime capacity was in `RESOURCE_PRESSURE_WARN / STABILITY_DEGRADED / ENGINE_BACKLOG_HIGH` state. This is an execution-capacity blocker, not a green gate.
+
+### Что имеем? Что осталось?
+
+The earlier capacity blocker was cleared through the synchronous bounded Composer path. `composer update gating/gate --with-all-dependencies` installed `gating/gate` as a junction from `../Gating` and synchronized the local lock/vendor state. The first real Gating run then exposed two repository defects: Canon055 consumer identity leakage in the `AGENTS.md` title and a broad `Remove-Item -Recurse -Force` cache deletion in the host route smoke verifier. Both were repaired: agent-facing platform naming is neutral, and the smoke verifier is genuinely read-only with the cache-purge switch/deletion removed.
+
+Final acceptance on the resulting tree is GREEN: `composer validate --strict --check-lock`; `composer validate:prod`; Gating with 0 failed / 0 warning; `composer check:cruding` with 83 tests / 404 assertions; PHPStan with 0 errors across 231 files; and PHP-CS-Fixer dry-run with 0/231 fixable files. No browser/mobile UI behavior changed, so visual evidence is not applicable. The remaining tail is Git integration while preserving the pre-existing unrelated license edit in `composer.json` without silently folding it into the RC commit.
+
+### Integration acceptance
+
+- Created signed commit `9a40de3` (`chore(cruding): harden gating integration`) containing the bounded Gating/production-manifest hardening, Canon055 remediation, read-only smoke-script repair, and this orchestration journal.
+- Published `cruding-rc-bulk-mutation-v2` successfully to `origin`; post-push branch state is synchronized at `9a40de3634b302bb36869cde08230692dfe38b66` with ahead 0 / behind 0.
+- Restored the pre-existing unrelated `composer.json` license edit after the bounded commit. It remains as the sole dirty path and was not silently absorbed into the RC integration commit.
+
+### Что имеем? Что осталось?
+
+The original bounded RC objective is factually complete: package/Gating integration is deterministic, repository gates are green, the two Gating-discovered defects are repaired, and the verified commit is published. No authorized in-scope RC tail remains. The sole dirty license edit is preserved unrelated work, not an integration blocker.
 
