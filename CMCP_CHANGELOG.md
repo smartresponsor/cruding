@@ -1,6 +1,14 @@
 
 # CMCP_CHANGELOG
 
+## 2026-11-28 — Windows canonical closure
+
+- Signed reviewed merge 82599eaa7288806e7fd3beb862cd8ec34f430c12 integrates the accepted RC PR #24 (6ebb1cfb29f2b23ba76e1ab2c51a929540190dec) into master f4bac830274f1599ef537e2e4cc98ca875d89925 while retaining the canonical versioned API capability route, OpenAPI source, controller FQCNs, and both histories. Development/production requirements match, including Nelmio and Failing.
+- Candidate unit acceptance against the exact installed Host dependency graph: 91 tests / 458 assertions, no failures, 2 PHPUnit deprecations. Both manifests validated; three assertion-enabled route/config smoke checks passed. A fresh independent standalone install and complete static/Host acceptance remain separate gates.
+- Published all four previously unpublished commits: 537ddc9edfde29a2dbff8a206f3ce4ea54cf61a9, ea803464d2a5fd79fb6cfe8340021fb8f6b643d6, 0751f51c54008e6f1a29afe34c49221a2ab2a02a, 6c077256e0f4a6dad1509b45bb8f6325da37eccf. The divergent RC tip is preserved under checkpoint/archive-cruding-rc-local-20261128; no force push or branch deletion. Ignore rules match the historical tip; obsolete Dispatcher resource is absent. Compared historical runtime coverage: all method names from the four sampled test files survive (4/4, 7/9, 3/5, 3/7 respectively, old/current counts), and CrudResourceContract has no diff against cbb98dd. This is method-name survival evidence, not proof of complete semantic equivalence. Older overlapping and superseded branches remain preserved on GitHub; do not mechanically merge them.
+- Preserved seven old untracked engineering scripts with pre/post SHA256. The former pending local RC merge had the exact published PR #24 tree and was replaced with its fast-forward successor after verifying the index and absence of unstaged changes. The existing manual security workflow was retained unchanged; CI deferral follows owner direction and is not a security pass.
+- Production baseline unchanged. Full bilateral and Host acceptance pending.
+
 ## 2026-09-29 — Security workflow execution follow-up
 
 - Post-consolidation PR/push runs proved that the reconstructed historical security workflow fails before runner allocation: both Gitleaks and Semgrep jobs complete in about two seconds with no steps and no logs. The same failure existed on the original August security PR, so this is not a newly introduced scanner finding.
