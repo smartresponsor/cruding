@@ -2,11 +2,12 @@
   "name": "cruding/crud",
   "description": "Universal CRUD route processor bundle for Symfony host applications.",
   "type": "symfony-bundle",
-  "license": "proprietary",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "minimum-stability": "dev",
   "prefer-stable": true,
   "require": {
     "collectioning/collection": "dev-master",
+    "failing/failure": "dev-master",
     "doctrine/doctrine-bundle": "^3.2",
     "tabling/table": "dev-master",
     "doctrine/orm": "^3.0",
@@ -38,22 +39,30 @@
   },
   "repositories": [
     {
+      "type": "vcs",
+      "url": "git@github.com:smartresponsor/collectioning.git"
+    },
+    {
+      "type": "vcs",
+      "url": "git@github.com:smartresponsor/tabling-.git"
+    },
+    {
       "type": "path",
-      "url": "../Collectioning",
+      "url": "../Failing",
       "options": {
         "symlink": true,
         "versions": {
-          "collectioning/collection": "dev-master"
+          "failing/failure": "dev-master"
         }
       }
     },
     {
       "type": "path",
-      "url": "../Tabling",
+      "url": "../Gating",
       "options": {
         "symlink": true,
         "versions": {
-          "tabling/table": "dev-master"
+          "gating/gate": "dev-master"
         }
       }
     }
@@ -70,7 +79,8 @@
     "friendsofphp/php-cs-fixer": "^3.95",
     "phpunit/phpunit": "^12.0",
     "phpstan/phpstan": "^2.0",
-    "symfony/dotenv": "^8.1"
+    "symfony/dotenv": "^8.1",
+    "gating/gate": "dev-master"
   },
   "scripts": {
     "test": "phpunit",
@@ -78,6 +88,7 @@
       "@php -r \"if (!is_dir('var/coverage')) { mkdir('var/coverage', 0777, true); }\"",
       "@php -d xdebug.mode=coverage vendor/bin/phpunit --path-coverage --coverage-text=var/coverage/summary.txt"
     ],
+    "validate:prod": "composer validate --strict --no-check-all composer.prod.json",
     "cs:check": "@php vendor/bin/php-cs-fixer fix --dry-run --diff",
     "cs:fix": "@php vendor/bin/php-cs-fixer fix",
     "phpstan": "@php vendor/bin/phpstan analyse -c phpstan.neon --memory-limit=1G",
@@ -116,6 +127,13 @@
       "@canon:cruding",
       "@smoke:cruding",
       "@test"
+    ],
+    "gate": "@php vendor/bin/gating check --target=.",
+    "quality": [
+      "@cs:check",
+      "@phpstan",
+      "@test",
+      "@gate"
     ]
   }
 }

@@ -1,0 +1,130 @@
+{
+  "name": "cruding/crud",
+  "description": "Universal CRUD route processor bundle for Symfony host applications.",
+  "type": "symfony-bundle",
+  "license": "proprietary",
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "require": {
+    "collectioning/collection": "dev-master",
+    "failing/failure": "dev-master",
+    "doctrine/doctrine-bundle": "^3.2",
+    "tabling/table": "dev-master",
+    "doctrine/orm": "^3.0",
+    "nelmio/api-doc-bundle": "^5.0",
+    "php": "^8.4",
+    "symfony/config": "^8.1",
+    "symfony/dependency-injection": "^8.1",
+    "symfony/form": "^8.1",
+    "symfony/framework-bundle": "^8.1",
+    "symfony/http-foundation": "^8.1",
+    "symfony/http-kernel": "^8.1",
+    "symfony/routing": "^8.1",
+    "symfony/security-bundle": "^8.1",
+    "symfony/serializer": "^8.1",
+    "symfony/twig-bundle": "^8.1",
+    "symfony/validator": "^8.1",
+    "symfony/yaml": "^8.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\Cruding\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "App\\Cruding\\Tests\\": "tests/",
+      "App\\Tests\\": "tests/"
+    }
+  },
+  "repositories": [
+    {
+      "type": "vcs",
+      "url": "git@github.com:smartresponsor/collectioning.git",
+      "no-api": true
+    },
+    {
+      "type": "vcs",
+      "url": "git@github.com:smartresponsor/tabling-.git",
+      "no-api": true
+    },
+    {
+      "type": "vcs",
+      "url": "https://github.com/smartresponsor/failing.git",
+      "no-api": true
+    },
+    {
+      "type": "vcs",
+      "url": "https://github.com/smartresponsor/gating.git",
+      "no-api": true
+    }
+  ],
+  "extra": {
+    "symfony": {
+      "bundle": "App\\Cruding\\CrudingBundle"
+    }
+  },
+  "config": {
+    "sort-packages": true
+  },
+  "require-dev": {
+    "friendsofphp/php-cs-fixer": "^3.95",
+    "phpunit/phpunit": "^12.0",
+    "phpstan/phpstan": "^2.0",
+    "symfony/dotenv": "^8.1",
+    "gating/gate": "dev-master"
+  },
+  "scripts": {
+    "test": "phpunit",
+    "test:coverage": [
+      "@php -r \"if (!is_dir('var/coverage')) { mkdir('var/coverage', 0777, true); }\"",
+      "@php -d xdebug.mode=coverage vendor/bin/phpunit --path-coverage --coverage-text=var/coverage/summary.txt"
+    ],
+    "cs:check": "@php vendor/bin/php-cs-fixer fix --dry-run --diff",
+    "cs:fix": "@php vendor/bin/php-cs-fixer fix",
+    "phpstan": "@php vendor/bin/phpstan analyse -c phpstan.neon --memory-limit=1G",
+    "canon:cruding": [
+      "php tools/cruding/interfacing-provider-rendering-guard.php"
+    ],
+    "smoke:cruding": [
+      "@php tools/smoke/cruding-catch-all-resource-boundary-smoke.php",
+      "@php tools/smoke/cruding-composer-autoload-dev-psr4-smoke.php",
+      "@php tools/smoke/cruding-config-declarative-only-smoke.php",
+      "@php tools/smoke/cruding-config-driven-operation-token-router-smoke.php",
+      "@php tools/smoke/cruding-direct-entity-fqcn-canon-smoke.php",
+      "@php tools/smoke/cruding-phpdoc-coverage-smoke.php",
+      "@php tools/smoke/cruding-service-layout-smoke.php",
+      "@php tools/smoke/cruding-entrypoint-contract-finalization-smoke.php",
+      "@php tools/smoke/cruding-entrypoint-migration-contract-smoke.php",
+      "@php tools/smoke/cruding-entrypoint-operation-method-parity-smoke.php",
+      "@php tools/smoke/cruding-entrypoint-readonly-inheritance-smoke.php",
+      "@php tools/smoke/cruding-entrypoint-safe-hook-invocation-smoke.php",
+      "@php tools/smoke/cruding-entrypoint-trace-diagnostics-smoke.php",
+      "@php tools/smoke/cruding-create-lifecycle-smoke.php",
+      "@php tools/smoke/cruding-index-operation-grammar-smoke.php",
+      "@php tools/smoke/cruding-legacy-invokable-entrypoint-bridge-smoke.php",
+      "@php tools/smoke/cruding-operation-token-route-coverage-smoke.php",
+      "@php tools/smoke/cruding-positional-operation-token-grammar-smoke.php",
+      "@php tools/smoke/cruding-reserved-identity-token-guard.php",
+      "@php tools/smoke/cruding-resource-path-operation-suffix-regex-smoke.php",
+      "@php tools/smoke/cruding-route-parameter-fallback-smoke.php",
+      "@php tools/smoke/cruding-single-route-runtime-smoke.php",
+      "@php tools/smoke/cruding-tokenized-before-legacy-resource-route-order-smoke.php",
+      "@php tools/smoke/cruding-tokenized-controller-service-registration-smoke.php",
+      "@php tools/smoke/cruding-tokenized-route-resolver-smoke.php",
+      "@php tools/smoke/cruding-uri-entrypoint-extension-smoke.php"
+    ],
+    "check:cruding": [
+      "@canon:cruding",
+      "@smoke:cruding",
+      "@test"
+    ],
+    "gate": "@php vendor/bin/gating check --target=.",
+    "quality": [
+      "@cs:check",
+      "@phpstan",
+      "@test",
+      "@gate"
+    ]
+  }
+}
